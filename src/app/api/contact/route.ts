@@ -137,28 +137,29 @@ export async function POST(req: NextRequest) {
     let html = '';
 
     if (type === 'analysis') {
-      subject = `🔬 Yeni Analiz Talebi — ${data.path === 'existing' ? 'Markam Var' : 'Marka Kurmak İstiyorum'}`;
+      subject = `🎓 Yeni Ön Görüşme Talebi — ${data.path === 'existing' ? 'Devam Eden Öğrenci' : 'Yeni Kayıt'}`;
       html = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #05010d; color: #f2f2f2; padding: 32px; border-radius: 16px; border: 1px solid #2d1b66;">
-          <h1 style="color: #8b5cf6; font-size: 24px; margin-bottom: 24px;">🔬 Yeni Analiz Talebi</h1>
-          <p style="color: #a3a3a3; margin-bottom: 24px;"><strong style="color: #f2f2f2;">Yol:</strong> ${data.path === 'existing' ? 'Markam Var' : 'Marka Kurmak İstiyorum'}</p>
+          <h1 style="color: #8b5cf6; font-size: 24px; margin-bottom: 24px;">🎓 Yeni Ön Görüşme Talebi</h1>
+          <p style="color: #a3a3a3; margin-bottom: 24px;"><strong style="color: #f2f2f2;">Tür:</strong> ${data.path === 'existing' ? 'Devam Eden Öğrenci' : 'Yeni Kayıt'}</p>
           
           ${data.path === 'existing' ? `
-          <h2 style="color: #8b5cf6; font-size: 16px; margin-top: 24px;">Mevcut Marka Bilgileri</h2>
+          <h2 style="color: #8b5cf6; font-size: 16px; margin-top: 24px;">Öğrenci / Veli Bilgileri</h2>
           <table style="width: 100%; border-collapse: collapse;">
-            <tr><td style="padding: 8px 0; color: #a3a3a3; width: 140px;">Web Sitesi</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.website)}</td></tr>
-            <tr><td style="padding: 8px 0; color: #a3a3a3;">Instagram</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.instagram)}</td></tr>
-            <tr><td style="padding: 8px 0; color: #a3a3a3;">LinkedIn</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.linkedin)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3; width: 140px;">Okul / Sınıf</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.website)}</td></tr>
             <tr><td style="padding: 8px 0; color: #a3a3a3;">Ad Soyad</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.name)}</td></tr>
             <tr><td style="padding: 8px 0; color: #a3a3a3;">E-posta</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.email)}</td></tr>
             <tr><td style="padding: 8px 0; color: #a3a3a3;">Telefon</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.phone)}</td></tr>
           </table>
           ` : `
-          <h2 style="color: #8b5cf6; font-size: 16px; margin-top: 24px;">Yeni Marka Bilgileri</h2>
+          <h2 style="color: #8b5cf6; font-size: 16px; margin-top: 24px;">Yeni Kayıt Bilgileri</h2>
           <table style="width: 100%; border-collapse: collapse;">
-            <tr><td style="padding: 8px 0; color: #a3a3a3; width: 140px;">Sektör</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.sector)}</td></tr>
-            <tr><td style="padding: 8px 0; color: #a3a3a3;">Proje Detayı</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.projectDetail)}</td></tr>
-            <tr><td style="padding: 8px 0; color: #a3a3a3;">İstenen Hizmetler</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml((data.services || []).join(', '))}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3; width: 140px;">Ad Soyad</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.name)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3;">E-posta</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.email)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3;">Telefon</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.phone)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3;">Sınıf / Seviye</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.sector)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3;">Hedef & Beklenti</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml(data.projectDetail)}</td></tr>
+            <tr><td style="padding: 8px 0; color: #a3a3a3;">Program</td><td style="padding: 8px 0; color: #f2f2f2;">${escapeHtml((data.services || []).join(', '))}</td></tr>
           </table>
           `}
           

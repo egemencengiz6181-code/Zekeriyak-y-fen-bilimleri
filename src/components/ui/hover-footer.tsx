@@ -2,7 +2,19 @@
 
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Instagram, Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone, ExternalLink, Navigation, Building2 } from "lucide-react";
+import {
+  ADDRESS,
+  BRAND,
+  EMAIL,
+  INSTAGRAM,
+  LEGAL_NAME,
+  MAPS,
+  PARENT_ORG,
+  PHONE,
+  PHONE_DISPLAY,
+} from "@/config/site";
+import { regions } from "@/content/regions";
 import { useTranslations } from "next-intl";
 
 // ── TextHoverEffect ───────────────────────────────────────────────────────────
@@ -76,13 +88,16 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
+    { name: nt("guidance"), href: "/rehberlik" },
     { name: nt("references"), href: "/references" },
+    { name: nt("blog"), href: "/blog" },
+    { name: "Hizmet Bölgeleri", href: "/bolgeler" },
     { name: nt("contact"), href: "/contact" },
   ];
 
-  const socialLinks = [
-    { icon: <Instagram className="w-4 h-4" />, href: "https://www.instagram.com/zekeriyakoyfenbilimleri", label: "Instagram" },
-  ];
+  const linkCls =
+    "text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto";
+  const headCls = "text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25";
 
   return (
     <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-transparent">
@@ -93,13 +108,13 @@ export default function HoverFooter() {
 
       <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="inline-block pointer-events-auto">
               <Image
                 src="/logos/fen-bilimleri-logo.png"
-                alt="Zekeriyaköy Fen Bilimleri Dershanesi"
+                alt={BRAND}
                 width={180}
                 height={60}
                 className="h-16 w-auto object-contain"
@@ -109,58 +124,78 @@ export default function HoverFooter() {
               {ft('brand_tagline')}
             </p>
             <div className="flex gap-3">
-              {socialLinks.map((s, i) => (
-                <a
-                  key={i}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-black/8 dark:border-white/8 bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center text-slate-400 dark:text-white/30 hover:text-[#ec2027] hover:border-[#ec2027]/40 transition-all pointer-events-auto"
-                >
-                  {s.icon}
-                </a>
-              ))}
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full border border-black/8 dark:border-white/8 bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center text-slate-400 dark:text-white/30 hover:text-[#ec2027] hover:border-[#ec2027]/40 transition-all pointer-events-auto"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
           {/* Nav */}
-          <div className="space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('pages')}</p>
+          <nav aria-label="Alt menü" className="space-y-6">
+            <p className={headCls}>{ft('pages')}</p>
             <ul className="space-y-3">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 group pointer-events-auto"
-                  >
+                  <Link href={l.href} className={`${linkCls} flex items-center gap-1.5 group`}>
                     <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#ec2027] transition-opacity" />
                     {l.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+
+          {/* Regions */}
+          <nav aria-label="Hizmet bölgeleri" className="space-y-6">
+            <p className={headCls}>Hizmet Bölgeleri</p>
+            <ul className="space-y-3">
+              {regions.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/bolgeler/${r.slug}`} className={linkCls}>
+                    {r.name} Dershane
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Contact */}
           <div className="space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
+            <p className={headCls}>{ft('contact')}</p>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:zekeriyakoyfenbilimleri@gmail.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
+                <a href={`mailto:${EMAIL}`} className={`${linkCls} flex items-center gap-3 break-all`}>
                   <Mail className="w-4 h-4 text-[#ec2027] shrink-0" />
-                  zekeriyakoyfenbilimleri@gmail.com
+                  {EMAIL}
                 </a>
               </li>
               <li>
-                <a href="tel:+902122015848" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                <a href={`tel:${PHONE}`} className={`${linkCls} flex items-center gap-3`}>
                   <Phone className="w-4 h-4 text-[#ec2027] shrink-0" />
-                  0212 201 58 48
+                  {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
                 <MapPin className="w-4 h-4 text-[#ec2027] shrink-0 mt-0.5" />
-                <span>{ft('address')}</span>
+                <address className="not-italic">{ADDRESS.full}</address>
+              </li>
+              <li>
+                <a href={MAPS.directions} target="_blank" rel="noopener noreferrer" className={`${linkCls} flex items-center gap-3`}>
+                  <Navigation className="w-4 h-4 text-[#ec2027] shrink-0" />
+                  Google Haritalar ile yol tarifi
+                </a>
+              </li>
+              <li>
+                <a href={PARENT_ORG.institutionPage} target="_blank" rel="noopener" className={`${linkCls} flex items-center gap-3`}>
+                  <Building2 className="w-4 h-4 text-[#ec2027] shrink-0" />
+                  ABD Eğitim Kurumları kurum sayfası
+                </a>
               </li>
             </ul>
           </div>
@@ -172,13 +207,25 @@ export default function HoverFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Zekeriyaköy Fen Bilimleri. {ft('rights_suffix')}
-          </p>
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            {ft('tagline')}
-          </p>
+        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col md:flex-row md:items-start justify-between gap-4 text-xs text-slate-400 dark:text-white/30">
+          <div className="space-y-1.5 text-center md:text-left">
+            <p>© {new Date().getFullYear()} {LEGAL_NAME}. Tüm hakları saklıdır.</p>
+            <p>
+              {BRAND} ·{" "}
+              <a href={PARENT_ORG.url} target="_blank" rel="noopener" className="hover:text-[#ec2027] transition-colors">
+                ABD Eğitim Kurumları
+              </a>{" "}
+              kuruluşudur.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-2">
+            <Link href="/kvkk-aydinlatma-metni" className="hover:text-[#ec2027] transition-colors pointer-events-auto">
+              KVKK Aydınlatma Metni
+            </Link>
+            <Link href="/gizlilik-politikasi" className="hover:text-[#ec2027] transition-colors pointer-events-auto">
+              Gizlilik ve Çerez Politikası
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

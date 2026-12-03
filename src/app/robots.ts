@@ -1,16 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { ORIGIN } from '@/config/site';
 
+// /tr/form burada ENGELLENMEZ: sayfa `noindex, follow` ile işaretli ve
+// Google'ın bu etiketi görebilmesi için sayfayı tarayabilmesi gerekir.
 export default function robots(): MetadataRoute.Robots {
-  const origin = 'https://www.zekeriyakoyfenbilimleri.com';
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/admin/', '/api/'],
-      },
-    ],
-    sitemap: `${origin}/sitemap.xml`,
-    host: origin,
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }],
+    sitemap: `${ORIGIN}/sitemap.xml`,
+    host: ORIGIN,
   };
 }

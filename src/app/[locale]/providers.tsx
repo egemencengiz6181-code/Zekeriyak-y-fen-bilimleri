@@ -18,7 +18,7 @@ export default function Providers({
   // tercihi bu varsayılanı ezmesin.
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-      <NextIntlClientProvider locale={locale} messages={messages}>
+      <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Istanbul">
         {children}
       </NextIntlClientProvider>
     </ThemeProvider>

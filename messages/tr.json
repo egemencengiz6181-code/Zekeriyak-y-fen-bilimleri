@@ -352,7 +352,6 @@
     "references": "Başarılarımız",
     "contact": "İletişim",
     "guidance": "Rehberlik",
-    "works": "Çalışmalar",
     "analysis": "Ücretsiz Ön Görüşme",
     "blog": "Blog",
     "services_items": {
@@ -378,54 +377,14 @@
     "tagline": "Sarıyer, İstanbul · Fen Bilimleri Dershanesi",
     "contact_info": "İletişim Bilgileri"
   },
-  "Works": {
-    "section_label": "Başarı Hikayeleri",
-    "section_title": "Hedeflerine Ulaştırdık",
-    "section_title_1": "Hedeflerine",
-    "section_title_2": "Ulaştırdık",
-    "view_all": "Tümünü Gör",
-    "next_project": "Sonraki Vaka",
-    "services_label": "Program",
-    "back_home": "Ana Sayfa",
-    "challenge": "Hedef",
-    "approach": "Yaklaşım",
-    "result": "Sonuç",
-    "drag_hint": "Sürükle veya üzerine gel →",
-    "brands": {
-      "arni": {
-        "title": "ARNİ",
-        "description": "Sıfırdan eksiksiz kurumsal kimlik: logo, renk paleti, kartvizit, bina cephesi ve marka kitabı."
-      },
-      "deru": {
-        "title": "DERU",
-        "description": "Cesur tipografi ve özgün logo sistemiyle sektörde fark yaratan bir kurumsal kimlik tasarlandı."
-      },
-      "erts": {
-        "title": "ERTS",
-        "description": "Mimarlık sektöründe güvenilir ve prestijli bir kurumsal imaj inşa edildi."
-      },
-      "every": {
-        "title": "EVERY",
-        "description": "Esnek ve ölçeklenebilir marka sistemiyle tüm temas noktalarında tutarlı bir kimlik oluşturuldu."
-      },
-      "peralta": {
-        "title": "PERALTA",
-        "description": "Premium konumlama için minimal ama güçlü bir kurumsal kimlik ve sunum sistemi tasarlandı."
-      },
-      "tepsta": {
-        "title": "TEPSTA",
-        "description": "Dinamik ve genç kitleye hitap eden enerjik bir marka kimliği ve sosyal medya şablon sistemi."
-      }
-    }
-  },
   "Testimonials": {
     "title": "Öğrenci & Veli Görüşleri",
     "subtitle": "Onların başarısı bizim motivasyonumuz",
     "items": [
       {
         "name": "Ayşe K.",
-        "role": "LGS 500 Net — Fen Lisesi",
-        "text": "8. sınıf boyunca aldığım destekle LGS'de 500 net yaptım. Öğretmenlerimiz gerçekten çok ilgilendi."
+        "role": "LGS — Fen Lisesi",
+        "text": "8. sınıf boyunca aldığım destekle LGS'de hedeflediğim fen lisesine yerleştim. Öğretmenlerimiz gerçekten çok ilgilendi."
       },
       {
         "name": "Murat T. (Veli)",

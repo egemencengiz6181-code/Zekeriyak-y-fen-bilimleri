@@ -352,7 +352,6 @@
     "references": "Success Stories",
     "contact": "Contact",
     "guidance": "Guidance",
-    "works": "Works",
     "analysis": "Free Consultation",
     "blog": "Blog",
     "services_items": {
@@ -377,46 +376,6 @@
     "rights_suffix": "All rights reserved.",
     "tagline": "Sarıyer, Istanbul · Science Academy",
     "contact_info": "Contact Information"
-  },
-  "Works": {
-    "section_label": "Success Stories",
-    "section_title": "We Helped Them Reach Their Goals",
-    "section_title_1": "We Helped Them",
-    "section_title_2": "Reach Their Goals",
-    "view_all": "View All",
-    "next_project": "Next Case",
-    "services_label": "Program",
-    "back_home": "Home",
-    "challenge": "Goal",
-    "approach": "Approach",
-    "result": "Result",
-    "drag_hint": "Drag or hover →",
-    "brands": {
-      "arni": {
-        "title": "ARNİ",
-        "description": "Complete corporate identity from scratch: logo, color palette, business cards, facade and brand book."
-      },
-      "deru": {
-        "title": "DERU",
-        "description": "Bold typography and a unique logo system created a standout corporate identity."
-      },
-      "erts": {
-        "title": "ERTS",
-        "description": "A trustworthy and prestigious corporate image built for the architecture sector."
-      },
-      "every": {
-        "title": "EVERY",
-        "description": "A flexible, scalable brand system ensuring consistency across all touchpoints."
-      },
-      "peralta": {
-        "title": "PERALTA",
-        "description": "Minimal yet powerful corporate identity and presentation system for premium positioning."
-      },
-      "tepsta": {
-        "title": "TEPSTA",
-        "description": "Energetic brand identity and social media template system targeting a dynamic, young audience."
-      }
-    }
   },
   "Testimonials": {
     "title": "Student & Parent Reviews",

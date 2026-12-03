@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import Reveal from '@/components/ui/reveal';
+import KvkkNote from '@/components/shared/KvkkNote';
+import { EMAIL, PHONE_DISPLAY } from '@/config/site';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -33,7 +35,7 @@ export default function LetsWorkSection() {
       if (!res.ok) throw new Error(String(res.status));
       setSent(true);
     } catch {
-      setError('Mesaj gönderilemedi. Lütfen tekrar deneyin veya 0212 201 58 48 numaralı telefondan bize ulaşın.');
+      setError(`Mesaj gönderilemedi. Lütfen tekrar deneyin veya ${PHONE_DISPLAY} numaralı telefondan bize ulaşın.`);
     } finally {
       setLoading(false);
     }
@@ -89,13 +91,13 @@ export default function LetsWorkSection() {
             </button>
 
             <a
-              href="mailto:zekeriyakoyfenbilimleri@gmail.com"
+              href={`mailto:${EMAIL}`}
               className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
             >
               <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="font-light text-sm sm:text-base truncate">zekeriyakoyfenbilimleri@gmail.com</span>
+              <span className="font-light text-sm sm:text-base truncate">{EMAIL}</span>
             </a>
           </Reveal>
 
@@ -124,6 +126,7 @@ export default function LetsWorkSection() {
                           {error}
                         </p>
                       )}
+                      <KvkkNote />
                       <button
                         type="submit"
                         disabled={loading}

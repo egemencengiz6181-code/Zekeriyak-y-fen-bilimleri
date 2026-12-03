@@ -52,6 +52,7 @@ export default function Navbar() {
     { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
     { name: t('guidance'), url: "/rehberlik", icon: Users },
     { name: t('references'), url: "/references", icon: Award },
+    { name: t('blog'), url: "/blog", icon: FileText },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   ]
 
@@ -116,7 +117,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center">
           <Image 
                       src="/logos/fen-bilimleri-logo.png" 
-            alt="Zekeriyaköy Fen Bilimleri Dershanesi" 
+            alt="Zekeriyaköy Nazmi Arıkan Fen Bilimleri Dershanesi" 
             width={240} 
             height={72} 
             className="h-[64px] md:h-[80px] w-auto object-contain"
@@ -144,7 +145,7 @@ export default function Navbar() {
                 <Link
                   href={item.url}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors flex items-center gap-2",
+                    "relative cursor-pointer text-sm font-semibold px-3 xl:px-5 py-2 rounded-full transition-colors flex items-center gap-2",
                     "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white",
                     isActive && "text-black dark:text-white"
                   )}
@@ -245,7 +246,7 @@ export default function Navbar() {
             <Link href="/" onClick={() => setIsMobileOpen(false)}>
               <Image
                 src="/logos/fen-bilimleri-logo.png"
-                alt="Zekeriyaköy Fen Bilimleri Dershanesi"
+                alt="Zekeriyaköy Nazmi Arıkan Fen Bilimleri Dershanesi"
                 width={200}
                 height={60}
                 className="h-[56px] w-auto object-contain"
@@ -330,7 +331,7 @@ export default function Navbar() {
               <ThemeToggle className="flex-shrink-0" />
               <span className="text-xs text-black/40 dark:text-white/40 select-none">Tema</span>
             </div>
-            <AnalysisModal />
+            <AnalysisModal listen={false} />
           </div>
     </div>
     </>

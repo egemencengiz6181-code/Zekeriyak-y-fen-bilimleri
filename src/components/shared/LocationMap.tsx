@@ -2,12 +2,13 @@
 
 import React from 'react';
 import Reveal from '@/components/ui/reveal';
+import { MAPS } from '@/config/site';
 
 export default function LocationMap() {
   return (
     <section className="w-full h-[450px] relative overflow-hidden group bg-background">
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3003.8!2d29.0450!3d41.2148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab6e1f1c5c0d7%3A0x0!2sKilyos%20Caddesi%20238%2F2%2C%20Zekeriyak%C3%B6y%2C%20Sar%C4%B1yer%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1710000000000!5m2!1str!2str"
+        src={MAPS.embed}
         width="100%"
         height="100%"
         style={{ border: 0 }}
@@ -17,7 +18,7 @@ export default function LocationMap() {
         // invert yalnızca koyu temada: açık temada harita ters (negatif)
         // görünüyordu. Hover'da filtre tamamen kalkıyor.
         className="grayscale contrast-125 dark:invert-[.9] transition-all duration-1000 group-hover:grayscale-0 group-hover:invert-0 group-hover:contrast-100"
-        title="Zekeriyaköy Fen Bilimleri Dershanesi"
+        title="Zekeriyaköy Nazmi Arıkan Fen Bilimleri konumu – Google Haritalar"
       />
       
       {/* Sanatsal Geçiş Katmanları */}
@@ -28,7 +29,7 @@ export default function LocationMap() {
       {/* Konum Etiketi */}
       <Reveal className="absolute bottom-12 left-12 p-6 rounded-3xl bg-background/95 border border-black/10 dark:border-white/10 pointer-events-none z-20 hidden md:block">
         <div className="text-primary-light font-bold text-xs uppercase tracking-widest mb-2">Konum</div>
-        <div className="text-slate-900 dark:text-white font-medium">Kilyos Caddesi 238/2, Zekeriyaköy</div>
+        <div className="text-slate-900 dark:text-white font-medium">Kilyos Caddesi No: 238/2, Uskumruköy</div>
         <div className="text-slate-500 dark:text-white/40 text-sm font-light">Sarıyer / İstanbul</div>
       </Reveal>
     </section>

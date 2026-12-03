@@ -1,5 +1,25 @@
 import type { Metadata } from 'next';
-import {getMessages, getTranslations} from 'next-intl/server';
+import {getMessages} from 'next-intl/server';
+import {
+  ALTERNATE_NAMES,
+  BRAND,
+  EMAIL,
+  GEO,
+  INSTAGRAM,
+  LEGAL_NAME,
+  LOGO_URL,
+  MAPS,
+  ORG_ID,
+  ORIGIN,
+  PARENT_ORG,
+  PHONE,
+  PROGRAMS,
+  WEBSITE_ID,
+  jsonLdString,
+  postalAddress,
+  programUrl,
+} from '@/config/site';
+import { regions } from '@/content/regions';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import MobileStickyButton from '@/components/shared/MobileStickyButton';
@@ -20,74 +40,64 @@ const inter = Inter({
   fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
 });
 
-const ORIGIN = 'https://www.zekeriyakoyfenbilimleri.com';
-
 export function generateStaticParams() {
   return locales.map((locale) => ({locale}));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Index' });
+// Bu layout bilerek `title`/`alternates` VERMEZ: string bir başlık kök
+// şablonu ezer, `alternates` ise kendi canonical'ını tanımlamayan her alt
+// sayfaya yanlış (/tr) canonical miras bırakırdı.
+export const metadata: Metadata = {};
 
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${ORIGIN}/${locale}`,
-      languages: {
-        'tr-TR': `${ORIGIN}/tr`,
-        'en-US': `${ORIGIN}/en`,
+// Kurum bilgisi — tüm sayfalarda tek bir @graph olarak basılır.
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['EducationalOrganization', 'LocalBusiness'],
+      '@id': ORG_ID,
+      name: BRAND,
+      legalName: LEGAL_NAME,
+      alternateName: ALTERNATE_NAMES,
+      description:
+        "Sarıyer Zekeriyaköy'de 7. sınıftan mezun öğrencilere kadar LGS ve YKS hazırlık programları, deneme kulübü, açık lise desteği ve rehberlik hizmeti veren özel öğretim kursu.",
+      url: `${ORIGIN}/tr`,
+      logo: { '@type': 'ImageObject', url: LOGO_URL },
+      image: LOGO_URL,
+      telephone: PHONE,
+      email: EMAIL,
+      address: postalAddress(),
+      geo: { '@type': 'GeoCoordinates', latitude: GEO.lat, longitude: GEO.lng },
+      hasMap: MAPS.place,
+      areaServed: [
+        { '@type': 'Place', name: 'Zekeriyaköy, Sarıyer, İstanbul' },
+        ...regions.map((r) => ({ '@type': 'Place', name: `${r.name}, ${r.district}, İstanbul` })),
+      ],
+      parentOrganization: {
+        '@type': 'EducationalOrganization',
+        name: PARENT_ORG.name,
+        url: PARENT_ORG.url,
+      },
+      sameAs: [INSTAGRAM, MAPS.place, PARENT_ORG.institutionPage],
+      knowsAbout: ['LGS hazırlık', 'YKS hazırlık', 'TYT', 'AYT', 'Mezun YKS', 'Açık lise', 'Eğitim rehberliği'],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Programlar',
+        itemListElement: PROGRAMS.map((p) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Course', name: p.name, url: programUrl(p.slug) },
+        })),
       },
     },
-    openGraph: {
-      type: 'website',
-      locale: 'tr_TR',
-      siteName: 'Zekeriyaköy Fen Bilimleri',
-      title: t('title'),
-      description: t('description'),
-      url: `${ORIGIN}/${locale}`,
-      images: [
-        {
-          url: `${ORIGIN}/logos/fen-bilimleri-logo.png`,
-          alt: 'Zekeriyaköy Nazmi Arıkan Fen Bilimleri',
-        },
-      ],
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: ORIGIN,
+      name: BRAND,
+      inLanguage: 'tr',
+      publisher: { '@id': ORG_ID },
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: t('title'),
-      description: t('description'),
-      images: [`${ORIGIN}/logos/fen-bilimleri-logo.png`],
-    },
-  };
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  name: 'Zekeriyaköy Nazmi Arıkan Fen Bilimleri',
-  alternateName: 'Zekeriyaköy Fen Bilimleri Dershanesi',
-  url: ORIGIN,
-  logo: `${ORIGIN}/logos/fen-bilimleri-logo.png`,
-  image: `${ORIGIN}/logos/fen-bilimleri-logo.png`,
-  description:
-    "Zekeriyaköy Nazmi Arıkan Fen Bilimleri Dershanesi — Sarıyer'de 7. sınıftan mezun seviyesine kadar LGS ve YKS hazırlık programları.",
-  telephone: '+902122015848',
-  email: 'zekeriyakoyfenbilimleri@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Uskumruköy, Zekeriyaköy Mahallesi, Kilyos Caddesi No: 238/2',
-    addressLocality: 'Sarıyer',
-    addressRegion: 'İstanbul',
-    addressCountry: 'TR',
-  },
-  areaServed: ['Zekeriyaköy', 'Sarıyer', 'İstanbul'],
-  sameAs: ['https://www.instagram.com/zekeriyakoyfenbilimleri'],
+  ],
 };
 
 export default async function LocaleLayout({
@@ -106,7 +116,7 @@ export default async function LocaleLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(orgJsonLd) }}
         />
       </head>
       <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>

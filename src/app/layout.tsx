@@ -1,47 +1,32 @@
 import type { Metadata } from 'next';
+import { BRAND, BRAND_SHORT, LOGO_URL, ORIGIN } from '@/config/site';
 
-const ORIGIN = 'https://www.zekeriyakoyfenbilimleri.com';
 const LOGO = '/logos/fen-bilimleri-logo.png';
 
+// Kök metadata. Sayfalar başlıklarını `title: { absolute }` ile verir; buradaki
+// şablon yalnızca başlık tanımlamayan sayfalar için bir yedektir.
+// `googleBot` ayrıca verilmez: tek bir `robots` meta etiketi yeterli
+// (Googlebot onu okur), ikinci etiket mükerrer ve çelişkiye açık.
 export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),
   title: {
-    default: 'Zekeriyaköy Fen Bilimleri',
-    template: '%s | Zekeriyaköy Fen Bilimleri',
+    default: `${BRAND_SHORT} | Zekeriyaköy Dershane, LGS ve YKS Kursu`,
+    template: `%s | ${BRAND_SHORT}`,
   },
   description:
-    "Sarıyer — Zekeriyaköy Nazmi Arıkan Fen Bilimleri Dershanesi. LGS ve YKS'de hedef okula giden yol.",
-  keywords: [
-    'Zekeriyaköy Fen Bilimleri',
-    'Zekeriyaköy dershane',
-    'Sarıyer dershane',
-    'Nazmi Arıkan Fen Bilimleri',
-    'LGS kursu Sarıyer',
-    'YKS kursu Sarıyer',
-    'TYT AYT hazırlık',
-    'Zekeriyaköy etüt merkezi',
-    '8. sınıf LGS kursu',
-    '12. sınıf YKS kursu',
-    'mezun YKS programı',
-    'Uskumruköy dershane',
-    'deneme sınavı kulübü',
-    'öğrenci rehberlik programı',
-    'İstanbul özel ders kursu',
-  ],
-  authors: [{ name: 'Zekeriyaköy Fen Bilimleri', url: ORIGIN }],
-  creator: 'Zekeriyaköy Fen Bilimleri',
-  publisher: 'Zekeriyaköy Fen Bilimleri',
+    "Zekeriyaköy Nazmi Arıkan Fen Bilimleri: Sarıyer Zekeriyaköy'de 7. sınıftan mezuna LGS ve YKS hazırlık kursu, deneme kulübü ve rehberlik.",
+  applicationName: BRAND,
+  authors: [{ name: BRAND, url: ORIGIN }],
+  creator: BRAND,
+  publisher: BRAND,
   category: 'education',
+  formatDetection: { telephone: true, address: true, email: true },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
   },
   icons: {
     icon: LOGO,
@@ -50,16 +35,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'Zekeriyaköy Fen Bilimleri',
+    siteName: BRAND,
     locale: 'tr_TR',
     url: ORIGIN,
-    images: [{ url: LOGO, alt: 'Zekeriyaköy Nazmi Arıkan Fen Bilimleri' }],
+    images: [{ url: LOGO_URL, alt: BRAND }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@zekeriyakoyfenbilimleri',
-    creator: '@zekeriyakoyfenbilimleri',
-    images: [LOGO],
+    images: [LOGO_URL],
   },
 };
 

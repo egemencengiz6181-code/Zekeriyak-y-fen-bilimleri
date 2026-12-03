@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import KvkkNote from "@/components/shared/KvkkNote";
+import { PHONE_DISPLAY } from "@/config/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -100,7 +102,7 @@ function TextArea({ label, placeholder, value, onChange }: {
 }
 
 // ── Main modal ────────────────────────────────────────────────────────────────
-export default function AnalysisModal() {
+export default function AnalysisModal({ listen = true }: { listen?: boolean } = {}) {
   const ft = useTranslations("Footer");
   const at = useTranslations("AnalysisModal");
   const serviceOptions = at.raw('services') as string[];
@@ -112,11 +114,14 @@ export default function AnalysisModal() {
   const [error, setError] = useState<string | null>(null);
 
   // Mobil sticky butonun tetikleyebilmesi için custom event dinle
+  // Navbar bu bileşeni iki kez bağlar (masaüstü + mobil menü). İkisi de
+  // dinlerse olay iki pencereyi üst üste açıyordu; yalnızca biri dinler.
   useEffect(() => {
+    if (!listen) return;
     const handler = () => setOpen(true);
     window.addEventListener('open-analysis-modal', handler);
     return () => window.removeEventListener('open-analysis-modal', handler);
-  }, []);
+  }, [listen]);
 
   // Modal açıkken arka planın kaymasını engelle. Sadece `overflow: hidden`
   // iOS Safari'de yetmiyor; scroll pozisyonu korunarak body sabitleniyor.
@@ -187,7 +192,7 @@ export default function AnalysisModal() {
       setSuccess(true);
       setStep(totalSteps);
     } catch {
-      setError("Talebiniz gönderilemedi. Lütfen tekrar deneyin veya 0212 201 58 48 numaralı telefondan bize ulaşın.");
+      setError(`Talebiniz gönderilemedi. Lütfen tekrar deneyin veya ${PHONE_DISPLAY} numaralı telefondan bize ulaşın.`);
     } finally {
       setLoading(false);
     }
@@ -345,6 +350,7 @@ export default function AnalysisModal() {
                           value={form.request}
                           onChange={(v) => set("request", v)}
                         />
+                        <KvkkNote />
                       </div>
                     )}
 

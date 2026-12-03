@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import KvkkNote from '@/components/shared/KvkkNote';
+import { PHONE, PHONE_DISPLAY } from '@/config/site';
 
 /* ── Seçenekler — sitenin kendi programlarından türetildi ──────────────────
    Sınıflar: src/app/[locale]/services/page.tsx içindeki ServiceCard slug'ları
@@ -82,7 +84,7 @@ export default function FormPage() {
       setSent(true);
     } catch {
       setError(
-        'Başvuru gönderilemedi. Lütfen tekrar deneyin veya 0212 201 58 48 numaralı telefondan bize ulaşın.'
+        `Başvuru gönderilemedi. Lütfen tekrar deneyin veya ${PHONE_DISPLAY} numaralı telefondan bize ulaşın.`
       );
     } finally {
       setLoading(false);
@@ -123,8 +125,8 @@ export default function FormPage() {
             <p className="text-foreground/50 font-light leading-relaxed max-w-md mx-auto">
               Teşekkür ederiz. Danışmanlarımız en kısa sürede sizinle iletişime geçecek.
               Acil durumlar için{' '}
-              <a href="tel:+902122015848" className="text-primary-light font-medium hover:underline">
-                0212 201 58 48
+              <a href={`tel:${PHONE}`} className="text-primary-light font-medium hover:underline">
+                {PHONE_DISPLAY}
               </a>{' '}
               numaralı telefondan bize ulaşabilirsiniz.
             </p>
@@ -254,6 +256,8 @@ export default function FormPage() {
               </p>
             )}
 
+            <KvkkNote />
+
             <button
               type="submit"
               disabled={loading}
@@ -267,10 +271,6 @@ export default function FormPage() {
               {loading ? 'Gönderiliyor…' : 'Başvurumu Gönder'}
             </button>
 
-            <p className="text-xs text-foreground/35 text-center leading-relaxed">
-              Bilgileriniz yalnızca sizinle iletişime geçmek için kullanılır, üçüncü
-              kişilerle paylaşılmaz.
-            </p>
           </form>
         )}
       </div>

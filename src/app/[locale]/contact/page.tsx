@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { MapPin, Phone, Mail, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import LocationMap from '@/components/shared/LocationMap';
 import LetsWorkSection from '@/components/ui/lets-work-section';
+import KvkkNote from '@/components/shared/KvkkNote';
+import { ADDRESS, PHONE, PHONE_DISPLAY, EMAIL, MAPS } from '@/config/site';
 
 export default function ContactPage() {
   const t = useTranslations('Contact');
@@ -35,7 +37,7 @@ export default function ContactPage() {
       setSent(true);
     } catch {
       setError(
-        'Mesaj gönderilemedi. Lütfen tekrar deneyin veya 0212 201 58 48 numaralı telefondan bize ulaşın.'
+        `Mesaj gönderilemedi. Lütfen tekrar deneyin veya ${PHONE_DISPLAY} numaralı telefondan bize ulaşın.`
       );
     } finally {
       setLoading(false);
@@ -76,8 +78,16 @@ export default function ContactPage() {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.address')}</h3>
                   <p className="text-foreground/40 font-light leading-relaxed">
-                    Uskumruköy, Zekeriyaköy Mahallesi, Kilyos Caddesi, No: 238/2, Sarıyer/İstanbul
+                    {ADDRESS.full}
                   </p>
+                  <div className="flex flex-wrap gap-3 mt-4">
+                    <a href={MAPS.directions} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary hover:underline">
+                      Yol tarifi al →
+                    </a>
+                    <a href={MAPS.place} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-foreground/60 hover:text-primary hover:underline">
+                      Google Haritalar&apos;da aç
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -87,9 +97,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.phone')}</h3>
-                  <p className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors">
-                    0212 201 58 48
-                  </p>
+                  <a href={`tel:${PHONE}`} className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors">
+                    {PHONE_DISPLAY}
+                  </a>
                 </div>
               </div>
 
@@ -99,9 +109,9 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.email')}</h3>
-                  <p className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block">
-                    zekeriyakoyfenbilimleri@gmail.com
-                  </p>
+                  <a href={`mailto:${EMAIL}`} className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block break-all">
+                    {EMAIL}
+                  </a>
                 </div>
               </div>
             </div>
@@ -144,6 +154,8 @@ export default function ContactPage() {
                   {error}
                 </p>
               )}
+
+              <KvkkNote />
 
               <button type="submit" disabled={loading} className="w-full py-5 bg-[#ec2027] hover:bg-[#c8191f] disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-2xl transition-all shadow-[0_0_20px_rgba(236,32,39,0.3)] hover:shadow-[0_0_30px_rgba(236,32,39,0.5)] flex items-center justify-center gap-2 group">
                 {loading ? t('form.sending') : t('form.send')}

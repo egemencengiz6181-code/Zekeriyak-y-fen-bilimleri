@@ -4,43 +4,19 @@ import ServicesGrid from '@/components/sections/ServicesGrid';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { OG_IMAGE, TWITTER_IMAGE } from '@/config/site';
+import { pageMetadata } from '@/config/site';
 
 const TestimonialsSection = dynamic(() => import('@/components/sections/Testimonials'));
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'));
 const SectionWithMockup = dynamic(() => import('@/components/ui/section-with-mockup'));
 const ShimmerText = dynamic(() => import('@/components/ui/shimmer-text'));
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.zekeriyakoyfenbilimleri.com';
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${origin}/${locale}`,
-      languages: { tr: `${origin}/tr`, en: `${origin}/en` },
-    },
-    openGraph: {
-      images: OG_IMAGE,
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      card: 'summary_large_image' as const,
-      images: TWITTER_IMAGE,
-      title: t('title'),
-      description: t('description'),
-    },
-  };
-}
+export const metadata: Metadata = pageMetadata({
+  path: '/tr',
+  title: 'Zekeriyaköy Fen Bilimleri Dershanesi | LGS ve YKS Kursu',
+  description:
+    "Zekeriyaköy Nazmi Arıkan Fen Bilimleri: Sarıyer Zekeriyaköy'de 7. sınıftan mezuna LGS ve YKS kursu, haftalık deneme, net analizi ve birebir rehberlik.",
+});
 
 export default async function IndexPage({
   params,

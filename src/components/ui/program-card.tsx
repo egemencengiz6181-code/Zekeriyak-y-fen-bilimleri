@@ -14,7 +14,7 @@ const SLUG_ICONS: Record<string, LucideIcon> = {
   'deneme-kulubu':  FileText,
 };
 
-interface ReneeServiceCardProps {
+interface ProgramCardProps {
   title: string;
   description: string;
   slug: string;
@@ -22,7 +22,7 @@ interface ReneeServiceCardProps {
   features: string[];
 }
 
-export default function ReneeServiceCard({ title, description, slug, href, features }: ReneeServiceCardProps) {
+export default function ProgramCard({ title, description, slug, href, features }: ProgramCardProps) {
   const Icon = SLUG_ICONS[slug] ?? BookOpen;
   const [isFlipped, setIsFlipped] = useState(false);
 

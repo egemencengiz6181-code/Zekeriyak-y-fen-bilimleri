@@ -42,22 +42,18 @@ export default function HeroMain() {
 
       {/* ── CONTENT ──────────────────────────────────────────── */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        {/* Eyebrow */}
-        <div
-          className="enter-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 mb-8"
-          style={{ animationDelay: "0s" }}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-          <span className="text-xs font-semibold tracking-[0.25em] uppercase text-primary">
-            Zekeriyaköy · Sarıyer / İstanbul
-          </span>
-        </div>
-
-        {/* Title */}
+        {/* Title — üstteki etiket H1'in parçası: arama motoru başlığı
+            "Zekeriyaköy Fen Bilimleri Dershanesi – Başarıya giden yol…" okur. */}
         <h1
           className="enter-up text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.04] text-slate-900 dark:text-white mb-8"
           style={{ animationDelay: "0.1s" }}
         >
+          <span className="flex justify-center mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold tracking-[0.25em] uppercase text-primary leading-normal">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden />
+              Zekeriyaköy Fen Bilimleri Dershanesi<span className="sr-only"> – </span>
+            </span>
+          </span>
           {t("title_prefix")}{" "}
           <span className="bg-gradient-to-r from-primary via-primary-light to-secondary bg-clip-text text-transparent">
             {t("title_highlight")}

@@ -1,69 +1,52 @@
 import type { MetadataRoute } from 'next';
-import { works } from '@/config/works';
+import { ORIGIN, PROGRAMS } from '@/config/site';
+import { posts } from '@/content/blog';
+import { regions } from '@/content/regions';
 
-const origin = 'https://www.zekeriyakoyfenbilimleri.com';
-const locales = ['tr'] as const;
-
-const serviceSlugs = [
-  '7-sinif',
-  '8-sinif',
-  '10-sinif',
-  '11-sinif',
-  '12-sinif',
-  'mezun',
-  'acik-lise',
-  'deneme-kulubu',
-] as const;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+// Yalnızca indekslenecek sayfalar. /tr/form (reklam landing, noindex) bilerek yok.
+// Tek dilli site: hreflang alternatifleri sayfaların <head>'inde (tr + x-default).
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const url = (path: string) => `${ORIGIN}/tr${path}`;
 
-  // ── Static routes ────────────────────────────────────────────────────────────
-  const staticPaths = ['', '/about', '/services', '/rehberlik', '/references', '/contact'];
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: url(''), lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
+    { url: url('/services'), lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: url('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/rehberlik'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: url('/references'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: url('/contact'), lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
+    { url: url('/blog'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: url('/bolgeler'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+  ];
 
-  const staticEntries: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}${path}`,
-      lastModified: now,
-      changeFrequency: path === '' ? ('daily' as const) : ('weekly' as const),
-      priority: path === '' ? 1.0 : 0.8,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}${path}`])
-        ),
-      },
-    }))
-  );
+  const programPages: MetadataRoute.Sitemap = PROGRAMS.map((p) => ({
+    url: url(`/services/${p.slug}`),
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
 
-  // ── Services detail routes ───────────────────────────────────────────────────
-  const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.flatMap((slug) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}/services/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}/services/${slug}`])
-        ),
-      },
-    }))
-  );
+  const regionPages: MetadataRoute.Sitemap = regions.map((r) => ({
+    url: url(`/bolgeler/${r.slug}`),
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
 
-  // ── Works (case study) routes ────────────────────────────────────────────────
-  const worksEntries: MetadataRoute.Sitemap = works.flatMap(({ slug }) =>
-    locales.map((locale) => ({
-      url: `${origin}/${locale}/works/${slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-      alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${origin}/${l}/works/${slug}`])
-        ),
-      },
-    }))
-  );
+  const blogPages: MetadataRoute.Sitemap = posts.map((p) => ({
+    url: url(`/blog/${p.slug}`),
+    lastModified: new Date(p.dateModified),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
 
-  return [...staticEntries, ...serviceEntries, ...worksEntries];
+  const legalPages: MetadataRoute.Sitemap = ['/kvkk-aydinlatma-metni', '/gizlilik-politikasi'].map((p) => ({
+    url: url(p),
+    lastModified: now,
+    changeFrequency: 'yearly',
+    priority: 0.2,
+  }));
+
+  return [...staticPages, ...programPages, ...regionPages, ...blogPages, ...legalPages];
 }
