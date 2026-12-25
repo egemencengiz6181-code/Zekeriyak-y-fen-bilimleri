@@ -12,10 +12,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // HUKUKÇUYA OKUTULMALIDIR. Çerez listesi 3 Aralık 2026'da canlı sitede ölçülerek
-// yazıldı; siteye analitik/reklam scripti eklenirse bu sayfa güncellenmelidir.
+// yazıldı; 25 Aralık 2026'da Google Tag Manager eklendi. GTM kapsayıcısında yeni
+// etiket (Google Ads, Meta, TikTok vb.) yayınlanırsa çerez tablosu güncellenmelidir.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Gizlilik ve Çerez Politikası" path={PATH} updated="3 Aralık 2026">
+    <LegalPage title="Gizlilik ve Çerez Politikası" path={PATH} updated="25 Aralık 2026">
       <p>
         Bu politika, {LEGAL_NAME} (&quot;Kurum&quot;) tarafından işletilen ve &quot;{BRAND}&quot; markasıyla
         yayımlanan internet sitesini ziyaret ettiğinizde hangi bilgilerin toplandığını, çerezlerin nasıl
@@ -28,20 +29,27 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Formlar aracılığıyla verdiğiniz bilgiler:</strong> Ön kayıt, iletişim ve görüşme talep
-          formlarına yazdığınız ad-soyad, telefon, e-posta, sınıf, okul ve mesaj bilgileri. Bu bilgiler yalnızca
+          formlarına yazdığınız ad-soyad, telefon, e-posta, sınıf, okul ve mesaj bilgileri. Bu bilgiler
           size dönüş yapmak amacıyla e-posta ile kurumumuza iletilir; sitede bir veritabanında tutulmaz.
+          Telefon ve e-postanın ölçüm amacıyla kullanılan özetleri aşağıda açıklanmıştır.
         </li>
         <li>
           <strong>Teknik kayıtlar:</strong> Siteyi barındıran altyapı, güvenlik ve hata ayıklama amacıyla IP
           adresi, tarayıcı türü ve istek zamanı gibi sunucu kayıtlarını sınırlı süre tutabilir.
         </li>
       </ul>
-      <p>Sitemizde ziyaretçi davranışını izleyen analitik, reklam veya yeniden pazarlama araçları kullanılmamaktadır.</p>
+      <p>
+        Sitemizde, reklam ve form başvurularının ölçümü için Google Tag Manager kullanılmaktadır. Bir form
+        başarıyla gönderildiğinde, başvurunun yapıldığı kurumun adı ile telefon numaranızın ve e-posta adresinizin
+        SHA-256 yöntemiyle oluşturulmuş özetleri bu araca aktarılır. Bu özetler Google, Meta ve TikTok gibi reklam
+        platformlarında başvuruların reklamlarla eşleştirilmesi için kullanılabilir. Ad-soyad, mesaj içeriği ile
+        telefon ve e-postanın açık hâli bu araca aktarılmaz.
+      </p>
 
       <h2>2. Çerezler</h2>
       <p>
-        Çerezler, ziyaret ettiğiniz siteler tarafından tarayıcınıza kaydedilen küçük metin dosyalarıdır. Sitemiz
-        yalnızca aşağıdaki zorunlu çerezi kullanır:
+        Çerezler, ziyaret ettiğiniz siteler tarafından tarayıcınıza kaydedilen küçük metin dosyalarıdır. Sitemizin
+        kendisi aşağıdaki zorunlu çerezi kullanır:
       </p>
       <table>
         <thead>
@@ -63,6 +71,11 @@ export default function PrivacyPage() {
       </p>
       <h3>Üçüncü taraf içerikler</h3>
       <ul>
+        <li>
+          <strong>Google Tag Manager:</strong> Her sayfada Google sunucularından yüklenir; bu sırada IP adresiniz
+          Google&apos;a iletilir. Bu araç üzerinden çalıştırılan ölçüm ve reklam etiketleri, ilgili sağlayıcıların
+          politikaları çerçevesinde çerez kullanabilir.
+        </li>
         <li>
           <strong>Google Haritalar:</strong> Hakkımızda ve İletişim sayfalarında kurumumuzun konumunu gösteren
           gömülü harita bulunur. Harita yüklendiğinde Google, kendi politikaları çerçevesinde çerez kullanabilir

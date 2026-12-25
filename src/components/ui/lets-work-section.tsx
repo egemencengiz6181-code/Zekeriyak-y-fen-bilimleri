@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import Reveal from '@/components/ui/reveal';
 import KvkkNote from '@/components/shared/KvkkNote';
+import { trackLead } from '@/lib/lead-tracking';
 import { EMAIL, PHONE_DISPLAY } from '@/config/site';
 
 export default function LetsWorkSection() {
@@ -33,6 +34,7 @@ export default function LetsWorkSection() {
       // res.ok kontrol edilmezse sunucu 500 dönse bile "gönderildi" gösterilir
       // ve e-posta hatası sessizce kaybolur.
       if (!res.ok) throw new Error(String(res.status));
+      await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch {
       setError(`Mesaj gönderilemedi. Lütfen tekrar deneyin veya ${PHONE_DISPLAY} numaralı telefondan bize ulaşın.`);

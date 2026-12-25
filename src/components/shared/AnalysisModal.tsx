@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import KvkkNote from "@/components/shared/KvkkNote";
+import { trackLead } from "@/lib/lead-tracking";
 import { PHONE_DISPLAY } from "@/config/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -189,6 +190,7 @@ export default function AnalysisModal({ listen = true }: { listen?: boolean } = 
       // res.ok kontrol edilmezse sunucu 500 dönse bile başarı ekranı açılır
       // ve e-posta gönderilemediği hiç fark edilmez.
       if (!res.ok) throw new Error(String(res.status));
+      await trackLead({ phone: form.phone, email: form.email });
       setSuccess(true);
       setStep(totalSteps);
     } catch {

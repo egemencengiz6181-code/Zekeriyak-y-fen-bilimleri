@@ -5,6 +5,7 @@ import {
   BRAND,
   EMAIL,
   GEO,
+  GTM_ID,
   INSTAGRAM,
   LEGAL_NAME,
   LOGO_URL,
@@ -113,6 +114,14 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager — her sayfada yüklenir */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",
+          }}
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <script
           type="application/ld+json"

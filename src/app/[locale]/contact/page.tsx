@@ -6,6 +6,7 @@ import { MapPin, Phone, Mail, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import LocationMap from '@/components/shared/LocationMap';
 import LetsWorkSection from '@/components/ui/lets-work-section';
 import KvkkNote from '@/components/shared/KvkkNote';
+import { trackLead } from '@/lib/lead-tracking';
 import { ADDRESS, PHONE, PHONE_DISPLAY, EMAIL, MAPS } from '@/config/site';
 
 export default function ContactPage() {
@@ -34,6 +35,7 @@ export default function ContactPage() {
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      await trackLead({ email: get('email') });
       setSent(true);
     } catch {
       setError(

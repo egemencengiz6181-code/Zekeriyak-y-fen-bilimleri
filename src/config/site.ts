@@ -56,6 +56,9 @@ export const PARENT_ORG = {
   institutionPage: 'https://www.abdegitimkurumlari.com/kurumlarimiz/zekeriyakoy-nazmi-arikan',
 } as const;
 
+/** Google Tag Manager kapsayıcısı (tüm ABD kurum sitelerinde ortak). */
+export const GTM_ID = 'GTM-KSCWDFL3';
+
 export const ORG_ID = `${ORIGIN}/#organization`;
 export const WEBSITE_ID = `${ORIGIN}/#website`;
 export const LOGO_URL = `${ORIGIN}/logos/fen-bilimleri-logo.png`;

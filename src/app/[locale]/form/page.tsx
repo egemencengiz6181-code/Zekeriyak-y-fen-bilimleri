@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import KvkkNote from '@/components/shared/KvkkNote';
+import { trackLead } from '@/lib/lead-tracking';
 import { PHONE, PHONE_DISPLAY } from '@/config/site';
 
 /* ── Seçenekler — sitenin kendi programlarından türetildi ──────────────────
@@ -81,6 +82,7 @@ export default function FormPage() {
       });
 
       if (!res.ok) throw new Error(`Sunucu ${res.status} döndü`);
+      await trackLead({ phone, email });
       setSent(true);
     } catch {
       setError(
